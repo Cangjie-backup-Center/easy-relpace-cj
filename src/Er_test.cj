@@ -1,4 +1,4 @@
-package Er
+package easyreplace
 
 import std.collection.*
 import std.unittest.*
@@ -836,32 +836,32 @@ public class Leven_test {
         @Assert(result, expect)
     }
     @TestCase
-public func test8_1(): Unit {
-    var leftOutsideNot: String = "";
-    var leftOutside: String = "";
-    var leftMaybe: String = "";
-    var searchFor: String = "🐴";
-    var rightMaybe: String = "";
-    var rightOutside: String = "";
-    var rightOutsideNot: String = "";
+    public func test8_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
 
-    var leftOutsideNotCaseInsensitive: Bool = false;
-    var leftOutsideCaseInsensitive: Bool = false;
-    var leftMaybeCaseInsensitive: Bool = false;
-    var searchForCaseInsensitive: Bool = false;
-    var rightMaybeCaseInsensitive: Bool = false;
-    var rightOutsideCaseInsensitive: Bool = false;
-    var rightOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
 
-    var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
-        leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
-        searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
-        rightOutsideNotCaseInsensitive);
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
 
-    var source = "🐴🦄🐴🦄🐴";
-    var replacement = "🐴";
-    var result = Er.er(source, input, replacement);
-    var expect = "🐴🦄🐴🦄🐴";
-    @Assert(result, expect);
-}
+        var source = "🐴🦄🐴🦄🐴";
+        var replacement = "🐴";
+        var result = Er.er(source, input, replacement);
+        var expect = "🐴🦄🐴🦄🐴";
+        @Assert(result, expect);
+    }
 }

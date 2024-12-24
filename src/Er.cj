@@ -1,8 +1,7 @@
-package Er
+package easyreplace
 
 import std.collection.ArrayList
-import std.unicode.UnicodeExtension
-
+import std.unicode.*
 public open class Er {
     private static let version = "1.0.0"
 
@@ -241,6 +240,10 @@ public open class Er {
         for (i in 0..Int64(replacementRecipe.size)) {
             let elem = replacementRecipe[Int64(i)]
             result.append(String.join(resolvedReplacement.toArray()))
+            println("resolvedReplacement")
+            println(resolvedReplacement.size)
+            println("result")
+            println(result)
             if (i + 1 < Int64(replacementRecipe.size)) {
                 result.append(
                     String(arrSource)[Int64(elem[1])..Int64(elem[1]) + Int64(replacementRecipe[Int64(i + 1)][0] - elem[1])]
