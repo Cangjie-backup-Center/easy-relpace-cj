@@ -1,6 +1,7 @@
 <div align="center">
-<h1>库名</h1>
+<h1>easyreplace</h1>
 </div>
+
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
@@ -12,38 +13,39 @@
 
 ## 介绍
 
-简要的介绍库，包括主要完成什么功能，解决什么问题，符合什么标准，应用到哪些领域，有哪些主要的特点等。
+本库是Cangjie语言实现的非正则字符串替换算法。
 
 ### 项目特性
 
-- 特性1
-
-- 特性2
-
-- 特性3
-
-### 项目计划
-
-介绍开发和维护等关键里程碑
-
-## 项目架构
-
-架构图文说明，包括模块说明、架构层次等详细说明。
+- 支持字符串替换
+- 支持字符串替换区间选择
 
 ### 源码目录
 
 ```shell
-.
-├── README.md             #整体介绍
-├── doc                   #文档目录，包括设计文档，API接口文档等
-│   ├── design.md         #设计文档
-│   └── feature_api.md    #特性接口文档
-├── src                   #源码目录
-│   └── Template.cj       #描述关键代码文件的功能
-└── test                  #测试代码目录
-    ├── HLT
-    └── LLT
+|-- doc
+|   |-- assets
+|   |-- design.md
+|   `-- feature_api.md
+|-- src
+|   |-- Er.cj
+|   |-- Er_test.cj
+|   `-- main.cj
+|-- test
+|   |-- HLT
+|   `-- LLT
+|-- CHANGELOG.md
+|-- LICENSE
+|-- README.OpenSource
+|-- README.md
+|-- cjpm.lock
+`-- cjpm.toml
+
 ```
+
+- `doc` 文档目录，用于存API接口文档
+- `src` 是库源码目录
+- `test` 存放 HLT 测试用例、LLT 自测用例、FUZZ 测试用例和文档示例用例
 
 ### 接口说明
 
@@ -68,42 +70,51 @@ cpm build
 示例代码如下：
 
 ```cangjie
-import xxx.*
-main() {
- xxxx
+@Test
+func testl_er_1(): Unit {
+    var leftOutsideNot: String = ""
+    var leftOutside: String = ""
+    var leftMaybe: String = "a"
+    var searchFor: String = "bbb"
+    var rightMaybe: String = ""
+    var rightOutside: String = ""
+    var rightOutsideNot: String = ""
+    var leftOutsideNotCaseInsensitive: Bool = false
+    var leftOutsideCaseInsensitive: Bool = false
+    var leftMaybeCaseInsensitive: Bool = false
+    var searchForCaseInsensitive: Bool = false
+    var rightMaybeCaseInsensitive: Bool = false
+    var rightOutsideCaseInsensitive: Bool = false
+
+    var rightOutsideNotCaseInsensitive: Bool = false
+    var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+        leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+        searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+        rightOutsideNotCaseInsensitive)
+
+    var source = "zzz abbb zzz"
+    var replacement = "yyy"
+    var result = Er.er(source, input, replacement)
+    var expect = "zzz yyy zzz"
+    @Assert(result, expect)
 }
 ```
 
 执行结果如下：
 
 ```shell
-xxx
-```
-
-#### xxxx 功能示例
-
-功能示例描述:
-
-示例代码如下：
-
-```cangjie
-import xxx.*
-main() {
- xxxx
-}
-```
-
-执行结果如下：
-
-```shell
-xxx
+[ PASSED ] CASE: testl_er_1
 ```
 
 ## 约束与限制
-描述环境限制，版本限制，依赖版本等
+在下述版本验证通过：
+
+```
+Cangjie Version: 0.57.3
+```
 
 ## 开源协议
-[xx License]()
+[MIT License](https://gitcode.com/Cangjie-TPC/easyreplace4cj/blob/develop/LICENSE)
 
 ## 参与贡献
 
