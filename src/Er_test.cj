@@ -862,6 +862,543 @@ public class Leven_test {
         var replacement = "🐴";
         var result = Er.er(source, input, replacement);
         var expect = "🐴🦄🐴🦄🐴";
-        @Assert(result, expect);
+        @Assert(result, expect)
+    }
+    @TestCase
+    public func test8_2(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "🦄";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "a🦄🐴c";
+        var replacement = "b";
+        var result = Er.er(source, input, replacement);
+        var expect = "a🦄bc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_special_case_1(): Unit {
+        var leftOutsideNot: String = "e";
+        var leftOutside: String = "";
+        var leftMaybe: String = "&";
+        var searchFor: String = "nsp";
+        var rightMaybe: String = "";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "&fnof";
+        var replacement = "&npsp";
+        var result = Er.er(source, input, replacement);
+        var expect = "&fnof";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_rightmaybe_case_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "🦄";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "a🦄🐴🦄c";
+        var replacement = "b";
+        var result = Er.er(source, input, replacement);
+        var expect = "a🦄bc";
+        @Assert(result, expect)
+    }
+    @TestCase
+    public func test_rightmaybe_case_2(): Unit {
+        var leftOutsideNot = ArrayList<String>();
+        var leftOutside = ArrayList<String>();
+        var leftMaybe = ArrayList<String>();
+        var searchFor: String = "🐴";
+        var rightMaybe = ArrayList<String>(["🦄", "🍺", "c"]);
+        var rightOutside = ArrayList<String>();
+        var rightOutsideNot = ArrayList<String>();
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside,
+            rightOutsideNot, leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "🐴 a🦄🐴🦄🍺c a🦄🐴🍺🦄c a🦄🐴🦄c a🐴🍺c 🐴";
+        var replacement = "b";
+        var result = Er.er(source, input, replacement);
+        var expect = "b a🦄b🍺c a🦄b🦄c a🦄bc abc b";
+        @Assert(result, expect)
+    }
+    @TestCase
+    public func test_rightmaybe_found_case_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "🦄";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "a🦄🐴🦄c";
+        var replacement = "b";
+        var result = Er.er(source, input, replacement);
+        var expect = "a🦄bc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_rightmaybe_found_case_2(): Unit {
+        var leftOutsideNot = ArrayList<String>();
+        var leftOutside = ArrayList<String>();
+        var leftMaybe = ArrayList<String>();
+        var searchFor: String = "🐴";
+        var rightMaybe = ArrayList<String>(["🦄"]);
+        var rightOutside = ArrayList<String>();
+        var rightOutsideNot = ArrayList<String>();
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside,
+            rightOutsideNot, leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "a🦄🐴🦄c";
+        var replacement = "b";
+        var result = Er.er(source, input, replacement);
+        var expect = "a🦄bc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_two_replacements_with_one_rightmaybe_nearby_case_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "🦄";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "ab🐴🦄🐴c";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "abddc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_two_replacements_with_one_rightmaybe_nearby_case_2(): Unit {
+        var leftOutsideNot = ArrayList<String>();
+        var leftOutside = ArrayList<String>();
+        var leftMaybe = ArrayList<String>();
+        var searchFor: String = "🐴";
+        var rightMaybe = ArrayList<String>(["🦄"]);
+        var rightOutside = ArrayList<String>();
+        var rightOutsideNot = ArrayList<String>();
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside,
+            rightOutsideNot, leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "ab🐴🦄🐴c";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "abddc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_two_consecutive_right_maybes_case_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "";
+        var searchFor: String = "🦄";
+        var rightMaybe: String = "🐴";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "ab🦄🐴🦄🐴c";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "abddc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_two_consecutive_right_maybes_case_2(): Unit {
+        var leftOutsideNot = ArrayList<String>();
+        var leftOutside = ArrayList<String>();
+        var leftMaybe = ArrayList<String>();
+        var searchFor: String = "🦄";
+        var rightMaybe = ArrayList<String>(["🐴"]);
+        var rightOutside = ArrayList<String>();
+        var rightOutsideNot = ArrayList<String>();
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside,
+            rightOutsideNot, leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "ab🦄🐴🦄🐴c";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "abddc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_leftmaybe_found_case_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "🦄";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "a🦄🐴🦄c";
+        var replacement = "b";
+        var result = Er.er(source, input, replacement);
+        var expect = "ab🦄c";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_leftmaybe_found_case_2(): Unit {
+        var leftOutsideNot = ArrayList<String>();
+        var leftOutside = ArrayList<String>();
+        var leftMaybe = ArrayList<String>(["🦄"]);
+        var searchFor: String = "🐴";
+        var rightMaybe = ArrayList<String>();
+        var rightOutside = ArrayList<String>();
+        var rightOutsideNot = ArrayList<String>();
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside,
+            rightOutsideNot, leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "a🦄🐴🦄c";
+        var replacement = "b";
+        var result = Er.er(source, input, replacement);
+        var expect = "ab🦄c";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_two_replacements_with_one_leftmaybe_nearby_case_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "🦄";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "ab🐴🦄🐴c";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "abddc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_two_replacements_with_one_leftmaybe_nearby_case_2(): Unit {
+        var leftOutsideNot = ArrayList<String>();
+        var leftOutside = ArrayList<String>();
+        var leftMaybe = ArrayList<String>(["🦄"]);
+        var searchFor: String = "🐴";
+        var rightMaybe = ArrayList<String>();
+        var rightOutside = ArrayList<String>();
+        var rightOutsideNot = ArrayList<String>();
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside,
+            rightOutsideNot, leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "ab🐴🦄🐴c";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "abddc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_two_consecutive_maybes_found_replaced_case_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "🦄";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "ab🦄🐴🦄🐴c";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "abddc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_two_consecutive_maybes_found_replaced_case_2(): Unit {
+        var leftOutsideNot = ArrayList<String>();
+        var leftOutside = ArrayList<String>();
+        var leftMaybe = ArrayList<String>(["🦄"]);
+        var searchFor: String = "🐴";
+        var rightMaybe = ArrayList<String>();
+        var rightOutside = ArrayList<String>();
+        var rightOutsideNot = ArrayList<String>();
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside,
+            rightOutsideNot, leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "ab🦄🐴🦄🐴c";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "abddc";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_futile_left_maybe_case_1(): Unit {
+        var leftOutsideNot: String = "";
+        var leftOutside: String = "";
+        var leftMaybe: String = "🦄";
+        var searchFor: String = "🐴";
+        var rightMaybe: String = "";
+        var rightOutside: String = "";
+        var rightOutsideNot: String = "";
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "'🐴";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "'d";
+        @Assert(result, expect)
+    }
+
+    @TestCase
+    public func test_futile_left_maybe_case_2(): Unit {
+        var leftOutsideNot = ArrayList<String>();
+        var leftOutside = ArrayList<String>();
+        var leftMaybe = ArrayList<String>(["🦄"]);
+        var searchFor: String = "🐴";
+        var rightMaybe = ArrayList<String>();
+        var rightOutside = ArrayList<String>();
+        var rightOutsideNot = ArrayList<String>();
+
+        var leftOutsideNotCaseInsensitive: Bool = false;
+        var leftOutsideCaseInsensitive: Bool = false;
+        var leftMaybeCaseInsensitive: Bool = false;
+        var searchForCaseInsensitive: Bool = false;
+        var rightMaybeCaseInsensitive: Bool = false;
+        var rightOutsideCaseInsensitive: Bool = false;
+        var rightOutsideNotCaseInsensitive: Bool = false;
+
+        var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside,
+            rightOutsideNot, leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
+            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
+            rightOutsideNotCaseInsensitive);
+
+        var source = "'🐴";
+        var replacement = "d";
+        var result = Er.er(source, input, replacement);
+        var expect = "'d";
+        @Assert(result, expect)
     }
 }

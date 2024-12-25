@@ -1,59 +1,30 @@
 package easyreplace
+
+import std.collection.*
+
 main() {
-        // var leftOutsideNot: String = ""
-        // var leftOutside: String = ""
-        // var leftMaybe: String = "a"
-        // var searchFor: String = "bbb"
-        // var rightMaybe: String = ""
-        // var rightOutside: String = ""
-        // var rightOutsideNot: String = ""
-        // var leftOutsideNotCaseInsensitive: Bool = false
-        // var leftOutsideCaseInsensitive: Bool = false
-        // var leftMaybeCaseInsensitive: Bool = false
-        // var searchForCaseInsensitive: Bool = false
-        // var rightMaybeCaseInsensitive: Bool = false
-        // var rightOutsideCaseInsensitive: Bool = false
+    var leftOutsideNot = ArrayList<String>();
+    var leftOutside = ArrayList<String>();
+    var leftMaybe = ArrayList<String>();
+    var searchFor: String = "🐴";
+    var rightMaybe = ArrayList<String>(["🦄", "🍺", "c"]);
+    var rightOutside = ArrayList<String>();
+    var rightOutsideNot = ArrayList<String>();
 
-        // var rightOutsideNotCaseInsensitive: Bool = false
-        // var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
-        //     leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
-        //     searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
-        //     rightOutsideNotCaseInsensitive)
+    var leftOutsideNotCaseInsensitive: Bool = false;
+    var leftOutsideCaseInsensitive: Bool = false;
+    var leftMaybeCaseInsensitive: Bool = false;
+    var searchForCaseInsensitive: Bool = false;
+    var rightMaybeCaseInsensitive: Bool = false;
+    var rightOutsideCaseInsensitive: Bool = false;
+    var rightOutsideNotCaseInsensitive: Bool = false;
 
-        // var source = "zzz abbb zzz"
-        // var replacement = "yyy"
-        // var result = Er.er(source, input, replacement)
-        // var expect = "zzz yyy zzz"
-        // println(result)
-        var leftOutsideNot: String = "";
-        var leftOutside: String = "";
-        var leftMaybe: String = "";
-        var searchFor: String = "🐴";
-        var rightMaybe: String = "";
-        var rightOutside: String = "";
-        var rightOutsideNot: String = "";
+    var input = ErOptsArray(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
+        leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive, searchForCaseInsensitive,
+        rightMaybeCaseInsensitive, rightOutsideCaseInsensitive, rightOutsideNotCaseInsensitive);
 
-        var leftOutsideNotCaseInsensitive: Bool = false;
-        var leftOutsideCaseInsensitive: Bool = false;
-        var leftMaybeCaseInsensitive: Bool = false;
-        var searchForCaseInsensitive: Bool = false;
-        var rightMaybeCaseInsensitive: Bool = false;
-        var rightOutsideCaseInsensitive: Bool = false;
-        var rightOutsideNotCaseInsensitive: Bool = false;
-
-        var input = ErOpts(leftOutsideNot, leftOutside, leftMaybe, searchFor, rightMaybe, rightOutside, rightOutsideNot,
-            leftOutsideNotCaseInsensitive, leftOutsideCaseInsensitive, leftMaybeCaseInsensitive,
-            searchForCaseInsensitive, rightMaybeCaseInsensitive, rightOutsideCaseInsensitive,
-            rightOutsideNotCaseInsensitive);
-
-        var source = "🐴🦄🐴🦄🐴";
-        var replacement = "🐴";
-        var result = Er.er(source, input, replacement);
-        var expect = "🐴🦄🐴🦄🐴";
-        // source = "🐴🦄🐴🦄🐴";
-
-        // [240, 159, 144, 180, 240, 159, 166, 132, 240, 159, 144, 180, 240, 159, 166, 132, 240, 159, 144, 180]
-        var temp_c = source.toRuneArray()
-        println(temp_c)
-
+    var source = "🐴 a🦄🐴🦄🍺c a🦄🐴🍺🦄c a🦄🐴🦄c a🐴🍺c 🐴";
+    var replacement = "b";
+    var result = Er.er(source, input, replacement);
+    var expect = "b a🦄b🍺c a🦄b🦄c a🦄bc abc b";
 }
