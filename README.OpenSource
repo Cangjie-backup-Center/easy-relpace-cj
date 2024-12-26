@@ -1,11 +1,11 @@
 [
     {
-        "Name": " xxx",
-        "License": " Apache License ",
+        "Name": " easy-replace",
+        "License": " MIT License ",
         "License File": " LICENSE ",
-        "Version Number": " v2.0 ",
-        "Owner": "xxx"
-        "Upstream URL": "https://github.com/xxx",
-        "Description": " xxx."
+        "Version Number": " 5.1.1 ",
+        "Owner": "codse"
+        "Upstream URL": "https://github.com/codsen/codsen/tree/main/packages/easy-replace",
+        "Description": " eplace strings with optional lookarounds, but without regexes."
     }
 ]
